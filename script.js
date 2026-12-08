@@ -107,8 +107,85 @@ function updateDropdowns() {
 
 
 // ================================================================
+//  CHECKOUT
+// ================================================================
+
+// Clear the cart and the old receipt
+function newTransaction() {
+    cartIndexes = [];
+    cartUnits = [];
+    unitInput.value = 1;
+    receiptOutput.innerHTML = "";
+    checkoutMessage.textContent = "New transaction started.";
+}
+
+// A number button (1-9) was clicked: show that number in the Unit box
+function setUnits(event) {
+    unitInput.value = event.target.dataset.number;
+}
+
+// Put the selected product and number of units into the cart
+function addToCart() {
+    if (productNames.length === 0) {
+        checkoutMessage.textContent = "There are no products yet. Add one in Admin.";
+        return;
+    }
+
+    const index = Number(checkoutProductList.value);
+    const units = Number(unitInput.value);
+
+    if (productPrices[index] === null) {
+        checkoutMessage.textContent = productNames[index] + " has no price yet.";
+        return;
+    }
+
+    // If the product is already in the cart, add to its units instead
+    const position = cartIndexes.indexOf(index);
+
+    if (position !== -1) {
+        const newTotal = cartUnits[position] + units;
+        if (newTotal > MAX_UNITS) {
+            checkoutMessage.textContent = "Max " + MAX_UNITS + " units of " + productNames[index] +
+                ". You already have " + cartUnits[position] + ".";
+            return;
+        }
+        cartUnits[position] = newTotal;
+    } else {
+        cartIndexes.push(index);
+        cartUnits.push(units);
+    }
+
+    checkoutMessage.textContent = units + " x " + productNames[index] + " added to cart.";
+    unitInput.value = 1;
+}
+
+// Take the payment and show the receipt
+function pay() {
+    if (cartIndexes.length === 0) {
+        checkoutMessage.textContent = "The cart is empty.";
+        return;
+    }
+
+    showReceipt();
+    checkoutMessage.textContent = "Payment received. Thank you!";
+
+    // Empty the cart so the same items can't be paid for twice
+    cartIndexes = [];
+    cartUnits = [];
+}
+
+
+// ================================================================
 //  CONNECT BUTTONS TO FUNCTIONS
 // ================================================================
 
 document.getElementById("addProductBtn").addEventListener("click", addProduct);
 document.getElementById("addPriceBtn").addEventListener("click", addPrice);
+document.getElementById("newTransactionBtn").addEventListener("click", newTransaction);
+document.getElementById("addToCartBtn").addEventListener("click", addToCart);
+
+// Give all 9 number buttons the same click function
+const numberButtons = document.querySelectorAll(".num-btn");
+for (let i = 0; i < numberButtons.length; i++) {
+    numberButtons[i].addEventListener("click", setUnits);
+}
