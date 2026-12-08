@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+
+        <!-- ========== ADMIN SECTION ========== -->
+        <section class="panel" id="admin">
+            <h2 class="panel-title">Admin</h2>
+
+            <p class="label">Add a new product</p>
+            <div class="row">
+                <input type="text" id="productName" placeholder="product name">
+                <button type="button" id="addProductBtn">Add Product</button>
+            </div>
+
+            <p class="label">Select a product then add the price per unit</p>
+            <div class="row">
+                <select id="adminProductList"></select>
+                <input type="text" id="productPrice" placeholder="price">
+                <button type="button" id="addPriceBtn">Add Price</button>
+            </div>
+
+            <p class="message" id="adminMessage"></p>
+        </section>
+
+        <!-- ========== CHECKOUT SECTION ========== -->
+        <section class="panel" id="checkout">
+            <h2 class="panel-title">Checkout</h2>
+
+            <div class="center">
+                <button type="button" id="newTransactionBtn" class="wide-btn">New Transaction</button>
+            </div>
+
+            <p class="label">Select a product then type the number of units</p>
+            <div class="row">
+                <select id="checkoutProductList"></select>
+                <label for="unit">Unit:</label>
+                <input type="text" id="unit" value="1" readonly>
+                <button type="button" id="addToCartBtn">Add to Cart</button>
+            </div>
+
+            <!-- The 9 number buttons. Each one has a data-number attribute
+                 that script.js reads when it is clicked. -->
+            <div class="keypad">
+                <button type="button" class="num-btn" data-number="1">1</button>
+                <button type="button" class="num-btn" data-number="2">2</button>
+                <button type="button" class="num-btn" data-number="3">3</button>
+                <button type="button" class="num-btn" data-number="4">4</button>
+                <button type="button" class="num-btn" data-number="5">5</button>
+                <button type="button" class="num-btn" data-number="6">6</button>
+                <button type="button" class="num-btn" data-number="7">7</button>
+                <button type="button" class="num-btn" data-number="8">8</button>
+                <button type="button" class="num-btn" data-number="9">9</button>
+            </div>
+
+            <p class="message" id="checkoutMessage"></p>
+
+            <div class="center">
+                <button type="button" id="payBtn" class="wide-btn">Pay</button>
+            </div>
+        </section>
+
+        <!-- ========== RECEIPT SECTION ========== -->
+        <section class="panel" id="receipt">
+            <h2 class="panel-title">Receipt</h2>
+
+            <!-- script.js fills this box after the Pay button is clicked -->
+            <div id="receiptOutput"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
