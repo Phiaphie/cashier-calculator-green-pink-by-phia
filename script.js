@@ -176,6 +176,56 @@ function pay() {
 
 
 // ================================================================
+//  RECEIPT
+// ================================================================
+
+function showReceipt() {
+    const now = new Date();
+    const date = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+    let subtotal = 0;
+    let rows = "";
+
+    // One table row per product in the cart
+    for (let i = 0; i < cartIndexes.length; i++) {
+        const name = productNames[cartIndexes[i]];
+        const price = productPrices[cartIndexes[i]];
+        const units = cartUnits[i];
+        const lineTotal = price * units;
+
+        subtotal += lineTotal;
+
+        rows += "<tr>" +
+                    "<td>" + name + "</td>" +
+                    "<td>" + price.toFixed(2) + "</td>" +
+                    "<td>" + units + "</td>" +
+                    "<td>" + lineTotal.toFixed(2) + "</td>" +
+                "</tr>";
+    }
+
+    // Round tax to the nearest cent, then add it to the subtotal
+    const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+    const amountDue = subtotal + tax;
+
+    receiptOutput.innerHTML =
+        "<div class='receipt-box'>" +
+            "<p>Date: " + date + "</p>" +
+            "<p>Time: " + time + "</p>" +
+            "<table class='receipt-table'>" +
+                "<tr><th>Product</th><th>$/unit</th><th>Unit(s)</th><th>Price</th></tr>" +
+                rows +
+            "</table>" +
+            "<div class='receipt-totals'>" +
+                "<p>Total Price: " + subtotal.toFixed(2) + "</p>" +
+                "<p>Taxes (5%): " + tax.toFixed(2) + "</p>" +
+                "<p class='amount-due'>Amount Due: " + amountDue.toFixed(2) + "</p>" +
+            "</div>" +
+        "</div>";
+}
+
+
+// ================================================================
 //  CONNECT BUTTONS TO FUNCTIONS
 // ================================================================
 
@@ -183,6 +233,7 @@ document.getElementById("addProductBtn").addEventListener("click", addProduct);
 document.getElementById("addPriceBtn").addEventListener("click", addPrice);
 document.getElementById("newTransactionBtn").addEventListener("click", newTransaction);
 document.getElementById("addToCartBtn").addEventListener("click", addToCart);
+document.getElementById("payBtn").addEventListener("click", pay);
 
 // Give all 9 number buttons the same click function
 const numberButtons = document.querySelectorAll(".num-btn");
