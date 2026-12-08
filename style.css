@@ -1,0 +1,162 @@
+/* ===== Colour palette (pink + green) ===== */
+:root {
+    --pink-dark: #d6457a;     /* section title bars */
+    --pink-light: #fde4ee;    /* panel background */
+    --pink-border: #f3a6c4;   /* borders between panels */
+    --green: #3a9d5d;         /* buttons */
+    --green-dark: #2b7a47;    /* button hover */
+    --green-light: #e3f5e9;   /* receipt background */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background-color: white;
+}
+
+/* The 3 sections sit side by side */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.panel {
+    flex: 1;
+    background-color: var(--pink-light);
+    border-right: 3px solid var(--pink-border);
+    padding-bottom: 20px;
+}
+
+/* Checkout is the widest column, like the sample */
+#checkout {
+    flex: 1.3;
+}
+
+.panel-title {
+    margin: 0 0 20px 0;
+    padding: 6px;
+    text-align: center;
+    color: white;
+    background-color: var(--pink-dark);
+}
+
+.label {
+    margin: 30px 20px 10px 20px;
+    font-size: 14px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 20px;
+    flex-wrap: wrap;
+}
+
+.center {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* ===== Inputs ===== */
+input[type="text"],
+select {
+    padding: 5px;
+    border: 1px solid var(--pink-border);
+    border-radius: 4px;
+    background-color: white;
+    font-size: 13px;
+}
+
+#unit {
+    width: 40px;
+    text-align: center;
+}
+
+/* ===== Buttons ===== */
+button {
+    padding: 6px 12px;
+    color: white;
+    background-color: var(--green);
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--green-dark);
+}
+
+.wide-btn {
+    width: 130px;
+}
+
+/* 3 x 3 grid for the number buttons */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 8px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.num-btn {
+    padding: 8px 0;
+}
+
+/* Small text under the buttons for errors / confirmations */
+.message {
+    margin: 15px 20px;
+    min-height: 18px;
+    font-size: 13px;
+    color: var(--pink-dark);
+    font-weight: bold;
+}
+
+/* ===== Receipt ===== */
+#receiptOutput {
+    margin: 0 15px;
+}
+
+.receipt-box {
+    background-color: var(--green-light);
+    border: 2px solid var(--green);
+    padding: 8px;
+}
+
+.receipt-box p {
+    margin: 2px 0;
+    font-weight: bold;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.receipt-table th,
+.receipt-table td {
+    padding: 2px 4px;
+    text-align: center;
+}
+
+.receipt-table th {
+    border-bottom: 1px solid var(--green);
+}
+
+.receipt-totals p {
+    font-weight: normal;
+    border-top: 1px solid var(--green);
+    padding-top: 2px;
+}
+
+.receipt-totals .amount-due {
+    font-weight: bold;
+}
